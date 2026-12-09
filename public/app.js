@@ -30,6 +30,7 @@ const menuButton = document.getElementById("menuButton");
 const mobileNav = document.getElementById("mobileNav");
 const musicToggle = document.getElementById("musicToggle");
 const giftAccount = document.getElementById("giftAccount");
+const calendarButton = document.getElementById("calendarButton");
 const backgroundAudio = document.getElementById("backgroundAudio");
 const spotifyPreview = document.getElementById("spotifyPreview");
 const spotifyPreviewStatus = document.getElementById("spotifyPreviewStatus");
@@ -580,6 +581,36 @@ giftAccount.addEventListener("click", () => {
     "aria-label",
     isFlipped ? "Número de cuenta: ESXX 1234 5678 90" : "Mostrar número de cuenta"
   );
+});
+
+calendarButton.addEventListener("click", () => {
+  const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const calendarEvent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Maria y Carlos//Boda//ES",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:boda-maria-carlos-20270918@weddpage.local",
+    `DTSTAMP:${timestamp}`,
+    "DTSTART;VALUE=DATE:20270918",
+    "DTEND;VALUE=DATE:20270919",
+    "SUMMARY:Boda de María y Carlos",
+    "DESCRIPTION:Ceremonia a las 12:30.",
+    "LOCATION:Iglesia Nuestra Señora de la Asunción de Meco y La Vega del Henares\\, Madrid",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const calendarFile = new Blob([calendarEvent], { type: "text/calendar;charset=utf-8" });
+  const downloadUrl = URL.createObjectURL(calendarFile);
+  const downloadLink = document.createElement("a");
+
+  downloadLink.href = downloadUrl;
+  downloadLink.download = "boda-maria-y-carlos-2027-09-18.ics";
+  document.body.append(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
 });
 
 document.querySelectorAll(".schedule-venue").forEach((card) => {

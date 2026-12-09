@@ -230,6 +230,45 @@ body::before {
   font: italic 28px/1.2 var(--serif);
 }
 
+.calendar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px auto 0;
+  padding: 12px 20px;
+  border: 1px solid #f2d5a5;
+  border-radius: 999px;
+  color: #4d202a;
+  background: #f2d5a5;
+  box-shadow: 0 3px 12px rgba(30,10,16,.14);
+  font: 600 16px var(--serif);
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.calendar-button svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.calendar-button:hover {
+  transform: translateY(-2px);
+  background: #fff0d4;
+  box-shadow: 0 6px 16px rgba(30,10,16,.18);
+}
+
+.calendar-button:focus-visible {
+  outline: 2px solid #fff8f5;
+  outline-offset: 4px;
+}
+
 .content-section {
   width: 100%;
   margin: 0 auto;
@@ -854,6 +893,8 @@ textarea:focus,
   #contacto .contact-card:hover { transform: none; }
   .venue-flip { transition: none; }
   .gift-account-inner { transition: none; }
+  .calendar-button { transition: none; }
+  .calendar-button:hover { transform: none; }
 }
 
 .gift-section {
@@ -1789,6 +1830,12 @@ textarea:focus,
   .countdown {
     margin-top: 20px;
     padding: 14px 12px 12px;
+  }
+
+  .calendar-button {
+    max-width: 100%;
+    padding: 11px 16px;
+    font-size: 15px;
   }
 
   .countdown-units { gap: 4px; }
