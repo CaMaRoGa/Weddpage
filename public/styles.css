@@ -960,60 +960,91 @@ textarea:focus,
 
 .accommodation-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-  max-width: 1000px;
-  margin: 30px auto 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
   padding: 0;
+  border-top: 1px solid rgba(242,213,165,.42);
   list-style: none;
   text-align: left;
+  counter-reset: accommodation-item;
+}
+
+.accommodation-list li {
+  border-bottom: 1px solid rgba(242,213,165,.3);
+  counter-increment: accommodation-item;
+}
+
+.accommodation-list-heading {
+  margin: 38px auto 16px;
+  color: #f2d5a5;
+  font: 500 30px/1.2 var(--serif);
 }
 
 .accommodation-card {
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(135,148,107,.62);
-  border-radius: 8px;
-  background: linear-gradient(145deg, #fffdf7, #ece9dd);
-}
-
-.accommodation-image {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #dce1d1;
-}
-
-.accommodation-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.accommodation-image > span {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 5px 9px;
-  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 10px;
+  align-items: center;
+  gap: 16px;
+  min-height: 82px;
+  padding: 16px 4px;
   color: #fff8f5;
-  background: rgba(82,98,71,.9);
-  font: 500 10px var(--sans);
-  letter-spacing: .04em;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+
+.accommodation-card:hover,
+.accommodation-card:focus-visible {
+  background: rgba(242,213,165,.07);
+}
+
+.accommodation-card:focus-visible {
+  outline: 2px solid #f2d5a5;
+  outline-offset: 3px;
 }
 
 .accommodation-card-content {
-  padding: 18px;
+  min-width: 0;
+}
+
+.accommodation-card::before {
+  content: counter(accommodation-item, decimal-leading-zero);
+  color: #f2d5a5;
+  font: 600 10px var(--sans);
+  letter-spacing: .08em;
 }
 
 .accommodation-card h3 {
-  margin: 0 0 14px;
-  color: var(--vine-deep);
-  font: 500 25px/1.15 var(--serif);
+  margin: 0;
+  color: #fff8f5;
+  font: 500 23px/1.2 var(--serif);
+  transition: color .2s ease;
 }
 
-.accommodation-card-content a,
+.accommodation-card::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-top: 1.5px solid rgba(242,213,165,.75);
+  border-right: 1.5px solid rgba(242,213,165,.75);
+  transform: rotate(45deg);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.accommodation-card:hover::after,
+.accommodation-card:focus-visible::after {
+  border-color: #f2d5a5;
+  transform: translateX(3px) rotate(45deg);
+}
+
+.accommodation-card:hover h3,
+.accommodation-card:focus-visible h3 {
+  color: #f2d5a5;
+}
+
 .accommodation-map > a {
   color: #526247;
   font: 600 11px var(--sans);
@@ -1022,23 +1053,64 @@ textarea:focus,
   text-transform: uppercase;
 }
 
-.accommodation-card-content a:hover,
-.accommodation-card-content a:focus-visible,
 .accommodation-map > a:hover,
 .accommodation-map > a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.accommodation-map {
+.taxi-info {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.4fr);
+  gap: 16px 42px;
   max-width: 1000px;
-  margin: 48px auto 0;
+  margin: 52px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid rgba(242,213,165,.42);
+  text-align: left;
+}
+
+.taxi-info-kicker {
+  color: #f2d5a5;
+  font: 600 10px var(--sans);
+  letter-spacing: .16em;
+}
+
+.taxi-info h3 {
+  margin: 10px 0 0;
+  color: #f2d5a5;
+  font: 500 34px/1.12 var(--serif);
+}
+
+.taxi-info-content p {
+  margin: 0 0 14px;
+  color: #fff8f5;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.taxi-info-content p:last-child { margin-bottom: 0; }
+
+.taxi-info-content a {
+  color: #f2d5a5;
+  text-underline-offset: 3px;
+}
+
+.taxi-info-content a:focus-visible {
+  outline: 2px solid #f2d5a5;
+  outline-offset: 3px;
+}
+
+.accommodation-map {
+  width: 100%;
+  max-width: 1100px;
+  margin: 42px auto 0;
 }
 
 .accommodation-map h3 {
   margin: 0 0 12px;
   color: #f2d5a5;
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 500;
 }
 
@@ -1830,7 +1902,7 @@ textarea:focus,
 }
 
 .accommodation-map h3 {
-  color: #233d00;
+  color: #f2d5a5;
   margin-bottom: 12px;
 }
 
@@ -1841,11 +1913,17 @@ textarea:focus,
 
 .map-container {
   width: 100%;
-  height: 480px;
+  height: 600px;
   margin-bottom: 22px;
   overflow: hidden;
   border-radius: 16px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.accommodation-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .map-container iframe {
@@ -1867,5 +1945,41 @@ textarea:focus,
   .map-container {
     height: 420px;
     border-radius: 12px;
+  }
+
+  .accommodation-list-heading {
+    margin-top: 30px;
+    font-size: 27px;
+  }
+
+  .accommodation-list {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .accommodation-card {
+    grid-template-columns: 24px minmax(0, 1fr) 10px;
+    min-height: 76px;
+    padding: 14px 2px;
+  }
+
+  .accommodation-card h3 { font-size: 22px; }
+
+  .taxi-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 38px;
+    padding-top: 24px;
+  }
+
+  .taxi-info h3 { font-size: 30px; }
+
+  .taxi-info-content p { font-size: 16px; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .accommodation-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
   }
 }
