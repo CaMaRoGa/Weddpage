@@ -583,9 +583,17 @@
         <p class="gift-intro">Si queréis hacernos un regalo, aquí va una idea:</p>
         <h3>Operación: Carnet para María y un pequeño impulso para nuestro futuro</h3>
         <p class="gift-copy">¡Los conos de la autoescuela ya están avisados!</p>
-        <div class="gift-account">
-          <strong>XXXXXXXXXXXXXXXXXX</strong>
-        </div>
+        <button
+          class="gift-account"
+          id="giftAccount"
+          type="button"
+          aria-label="Mostrar número de cuenta"
+          aria-pressed="false">
+          <span class="gift-account-inner" aria-hidden="true">
+            <span class="gift-account-face gift-account-front">Ver número de cuenta</span>
+            <strong class="gift-account-face gift-account-back">ESXX 1234 5678 90</strong>
+          </span>
+        </button>
       </div>
     </section>
 

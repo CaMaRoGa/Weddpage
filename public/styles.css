@@ -853,6 +853,7 @@ textarea:focus,
   #contacto .contact-card { transition: none; }
   #contacto .contact-card:hover { transform: none; }
   .venue-flip { transition: none; }
+  .gift-account-inner { transition: none; }
 }
 
 .gift-section {
@@ -927,29 +928,63 @@ textarea:focus,
 }
 
 .gift-account {
-  display: grid;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
+  display: block;
+  width: min(100%, 290px);
   margin: 22px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.gift-account-inner {
+  display: grid;
+  grid-template-areas: "face";
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.gift-account:hover .gift-account-inner,
+.gift-account.is-flipped .gift-account-inner {
+  transform: rotateY(180deg);
+}
+
+.gift-account:focus-visible {
+  outline: 2px solid var(--vine-deep);
+  outline-offset: 4px;
+}
+
+.gift-account-face {
+  display: grid;
+  grid-area: face;
+  min-height: 62px;
   padding: 14px 22px;
+  place-items: center;
   border: 1px dashed rgba(82,98,71,.65);
   border-radius: 12px;
   background: rgba(135,148,107,.14);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
 }
 
-.gift-account span {
+.gift-account-front {
   color: var(--vine-deep);
-  font: 600 10px var(--sans);
+  font: 600 11px var(--sans);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
 
-.gift-account strong {
+.gift-account-back {
   color: var(--vine-deep);
   font: 600 clamp(17px, 3vw, 22px) var(--sans);
   letter-spacing: .09em;
   overflow-wrap: anywhere;
+  transform: rotateY(180deg);
 }
 
 

@@ -29,6 +29,7 @@ const busDropoff = document.getElementById("busDropoff");
 const menuButton = document.getElementById("menuButton");
 const mobileNav = document.getElementById("mobileNav");
 const musicToggle = document.getElementById("musicToggle");
+const giftAccount = document.getElementById("giftAccount");
 const backgroundAudio = document.getElementById("backgroundAudio");
 const spotifyPreview = document.getElementById("spotifyPreview");
 const spotifyPreviewStatus = document.getElementById("spotifyPreviewStatus");
@@ -571,6 +572,15 @@ form.addEventListener("submit", async (event) => {
 });
 
 closeDialog.addEventListener("click", () => successDialog.close());
+
+giftAccount.addEventListener("click", () => {
+  const isFlipped = giftAccount.classList.toggle("is-flipped");
+  giftAccount.setAttribute("aria-pressed", String(isFlipped));
+  giftAccount.setAttribute(
+    "aria-label",
+    isFlipped ? "Número de cuenta: ESXX 1234 5678 90" : "Mostrar número de cuenta"
+  );
+});
 
 document.querySelectorAll(".schedule-venue").forEach((card) => {
   const front = card.querySelector(".venue-front");
