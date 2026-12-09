@@ -18,6 +18,7 @@
   --button: #4c5c42;
   --white: #ffffff;
   --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", cursive;
   --sans: "Montserrat", Arial, sans-serif;
   --shadow: 0 18px 45px rgba(30, 31, 29, .06);
 }
@@ -145,17 +146,15 @@ body::before {
 
 .hero h1 {
   margin: 0 0 4px;
-  font-weight: 500;
-  font-size: clamp(54px, 7vw, 72px);
-  line-height: 1;
-  letter-spacing: .01em;
+  font: 400 clamp(58px, 7vw, 76px)/1.05 var(--script);
+  letter-spacing: 0;
 }
 
 .date {
-  font-family: var(--sans);
+  font-family: var(--serif);
   color: #fff8f5;
-  font-size: 18px;
-  letter-spacing: .26em;
+  font-size: 20px;
+  letter-spacing: .16em;
   margin: 13px 0 18px;
 }
 
@@ -168,14 +167,14 @@ body::before {
 
 .hero-title {
   color: #f2d5a5;
-  font-size: clamp(42px, 5vw, 54px);
+  font-size: clamp(30px, 3.5vw, 36px);
   font-style: italic;
   margin: 0 0 16px;
 }
 
 .intro {
   color: #f2d5a5;
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.55;
   margin: 0;
 }
@@ -192,7 +191,7 @@ body::before {
 .countdown-caption {
   margin: 0 0 10px;
   color: #f2d5a5;
-  font: 600 10px var(--sans);
+  font: 600 11px var(--sans);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -220,7 +219,7 @@ body::before {
 
 .countdown-name {
   color: #f2d5a5;
-  font: 500 9px var(--sans);
+  font: 500 10px var(--sans);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -721,13 +720,12 @@ textarea:focus,
 
 .simple-section h2 {
   color: var(--vine-deep);
-  font-size: 48px;
-  font-weight: 500;
+  font: 400 clamp(36px, 4vw, 42px)/1.12 var(--script);
   margin: 12px 0;
 }
 
 .simple-section p {
-  font-size: 20px;
+  font-size: 17px;
   color: #4d202a;
 }
 
@@ -830,7 +828,7 @@ textarea:focus,
 #contacto .contact-label {
   vertical-align: middle;
   color: #793944;
-  font: 600 10px var(--sans);
+  font: 600 12px var(--sans);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -838,7 +836,7 @@ textarea:focus,
 #contacto .contact-card p {
   margin: 4px 0 0;
   color: #4d202a;
-  font-size: clamp(17px, 1.9vw, 20px);
+  font-size: clamp(15px, 1.7vw, 17px);
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -846,7 +844,7 @@ textarea:focus,
 #contacto .contact-card:last-child p {
   display: block;
   margin: 3px 0 0;
-  font-size: clamp(12px, 1.4vw, 14px);
+  font-size: 14px;
   white-space: nowrap;
   overflow-wrap: normal;
 }
@@ -902,22 +900,20 @@ textarea:focus,
 
 .gift-intro {
   margin: 0;
-  font-size: 19px !important;
+  font-size: 17px !important;
 }
 
 .gift-card h3 {
   margin: 8px 0 12px;
   color: #793944;
-  font-size: clamp(30px, 4vw, 38px);
-  font-weight: 600;
-  line-height: 1.05;
+  font: 400 36px/1.15 var(--script);
 }
 
 .gift-copy,
 .gift-aside {
   max-width: 620px;
   margin: 0 auto 13px;
-  font-size: 19px !important;
+  font-size: 17px !important;
   line-height: 1.5;
 }
 
@@ -979,7 +975,7 @@ textarea:focus,
 .accommodation-list-heading {
   margin: 38px auto 16px;
   color: #f2d5a5;
-  font: 500 30px/1.2 var(--serif);
+  font: 400 36px/1.15 var(--script);
 }
 
 .accommodation-card {
@@ -1079,7 +1075,7 @@ textarea:focus,
 .taxi-info h3 {
   margin: 10px 0 0;
   color: #f2d5a5;
-  font: 500 34px/1.12 var(--serif);
+  font: 400 38px/1.15 var(--script);
 }
 
 .taxi-info-content p {
@@ -1110,8 +1106,7 @@ textarea:focus,
 .accommodation-map h3 {
   margin: 0 0 12px;
   color: #f2d5a5;
-  font-size: 34px;
-  font-weight: 500;
+  font: 400 38px/1.15 var(--script);
 }
 
 .accommodation-map p {
@@ -1221,7 +1216,7 @@ textarea:focus,
 
 .wedding-schedule time {
   color: #f2d5a5;
-  font: 600 23px var(--sans);
+  font: 500 21px var(--serif);
 }
 
 #boda .wedding-schedule time { color: var(--vine-deep); }
@@ -1357,10 +1352,8 @@ textarea:focus,
   stroke: #b27878;
 }
 
-.wedding-schedule li > span {
-  font-family: var(--serif);
-  font-size: 26px;
-  line-height: 1.4;
+.wedding-schedule .wedding-celebration {
+  font: 400 29px/1.2 var(--script);
 }
 
 .wedding-schedule li > span {
@@ -1371,7 +1364,7 @@ textarea:focus,
 
 .wedding-schedule .wedding-celebration {
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .details-ornament {
@@ -1397,8 +1390,7 @@ textarea:focus,
 .dress-code-section h2 {
   margin: 12px 0;
   color: var(--vine-deep);
-  font-size: 48px;
-  font-weight: 500;
+  font: 400 clamp(36px, 4vw, 42px)/1.12 var(--script);
 }
 
 .dress-code {
@@ -1423,12 +1415,11 @@ textarea:focus,
   margin: 12px auto 0;
   max-width: 620px;
   color: #4d202a;
-  font-size: 1.25rem;
+  font-size: 17px;
   line-height: 1.9;
   font-weight: 400;
   text-align: center;
   font-style: italic;
-  font-size: 27px;
 
 }
 
@@ -1596,7 +1587,7 @@ textarea:focus,
 
 .schedule-venue strong {
   color: #4d202a;
-  font: 500 23px/1.1 var(--serif);
+  font: 400 34px/1.15 var(--script);
 }
 
 .mobile-menu-button,
@@ -1752,9 +1743,9 @@ textarea:focus,
     height: 170px;
   }
 
-  .hero h1 { font-size: 46px; }
+  .hero h1 { font-size: 56px; }
 
-  .date { font-size: 14px; }
+  .date { font-size: 18px; }
 
   .intro {
     font-size: 17px;
@@ -1881,7 +1872,7 @@ textarea:focus,
 
   .wedding-schedule time { font-size: 18px; }
 
-  .wedding-schedule li > span { font-size: 21px; }
+  .wedding-schedule .wedding-celebration { font-size: 25px; }
   .wedding-schedule li:nth-child(even) time { margin-top: 24px; }
 
   .details-ornament {
@@ -1949,7 +1940,7 @@ textarea:focus,
 
   .accommodation-list-heading {
     margin-top: 30px;
-    font-size: 27px;
+    font-size: 32px;
   }
 
   .accommodation-list {
@@ -1972,7 +1963,7 @@ textarea:focus,
     padding-top: 24px;
   }
 
-  .taxi-info h3 { font-size: 30px; }
+  .taxi-info h3 { font-size: 34px; }
 
   .taxi-info-content p { font-size: 16px; }
 }
