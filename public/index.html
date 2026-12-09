@@ -14,13 +14,10 @@
 
 <body>
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Activar música" aria-pressed="false">Activar música</button>
-  <audio
-    id="backgroundAudio"
-    src="./assets/KAROL G - Si Antes Te Hubiera Conocido  Coke Studio - KarolGVEVO.mp3"
-    preload="auto"
-    loop
-    aria-hidden="true">
-  </audio>
+  <div class="music-player" id="musicPlayer" role="region" aria-label="Reproductor de Spotify" hidden>
+    <p class="music-player-status" id="musicPlayerStatus" role="status" aria-live="polite" hidden></p>
+    <div id="musicPlayerMount"></div>
+  </div>
 
   <header class="site-header">
 

@@ -84,6 +84,36 @@ body::before {
   background: #fff0d4;
 }
 
+.music-player {
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 19;
+  width: min(300px, calc(100vw - 28px));
+  padding: 6px;
+  border: 1px solid rgba(135,148,107,.4);
+  border-radius: 12px;
+  background: var(--paper-2);
+  box-shadow: 0 12px 32px rgba(30,10,16,.22);
+}
+
+.music-player[hidden] { display: none; }
+
+.music-player iframe {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.music-player-status {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--muted);
+  font: 12px/1.5 var(--sans);
+}
+
 .brand-mini {
   position: absolute;
   left: 50%;
@@ -1851,6 +1881,13 @@ textarea:focus,
     right: 10px;
     padding: 10px 12px;
     font-size: 9px;
+  }
+
+  .music-player {
+    position: static;
+    width: min(250px, calc(100vw - 20px));
+    margin: 54px 10px 12px auto;
+    padding: 4px;
   }
 
   .content-section {
