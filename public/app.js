@@ -29,7 +29,10 @@ const busDropoff = document.getElementById("busDropoff");
 const menuButton = document.getElementById("menuButton");
 const mobileNav = document.getElementById("mobileNav");
 const musicToggle = document.getElementById("musicToggle");
-const backgroundAudio = document.getElementById("backgroundAudio");
+const musicPlayer = document.getElementById("musicPlayer");
+const musicPlayerStatus = document.getElementById("musicPlayerStatus");
+const musicPlayerMount = document.getElementById("musicPlayerMount");
+const giftAccount = document.getElementById("giftAccount");
 const spotifyPreview = document.getElementById("spotifyPreview");
 const spotifyPreviewStatus = document.getElementById("spotifyPreviewStatus");
 const spotifyPreviewMount = document.getElementById("spotifyPreviewMount");
@@ -39,41 +42,18 @@ let activeSpotifyTrackId = null;
 let spotifyEmbedPlaying = false;
 let pendingSpotifySong = null;
 let spotifyIframeApiFailed = false;
-let backgroundAudioPlaying = false;
+let backgroundSpotifyController = null;
+let backgroundSpotifyPlaying = false;
+let pendingBackgroundSpotifyPlay = false;
+const backgroundSpotifyTrackId = "6WatFBLVB0x077xWeoVc2k";
 
 function updateMusicToggle(isPlaying) {
-  backgroundAudioPlaying = isPlaying;
-  musicToggle.textContent = isPlaying ? "Desactivar música" : "Activar música";
-  musicToggle.setAttribute("aria-label", isPlaying ? "Desactivar música" : "Activar música");
+  backgroundSpotifyPlaying = isPlaying;
+  const label = isPlaying ? "Desactivar música" : "Activar música";
+  musicToggle.textContent = label;
+  musicToggle.setAttribute("aria-label", label);
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
 }
-
-async function playBackgroundAudio() {
-  try {
-    await backgroundAudio.play();
-  } catch (error) {
-    updateMusicToggle(false);
-    if (error.name === "NotAllowedError") {
-      showToast("El navegador bloqueó la reproducción automática. Pulsa «Activar música» para escucharla.");
-      return;
-    }
-
-    console.error("No se pudo reproducir el archivo de música:", error);
-    showToast("No se ha podido reproducir la canción.");
-  }
-}
-
-musicToggle.addEventListener("click", () => {
-  stopSongPreview();
-  if (backgroundAudioPlaying) {
-    backgroundAudio.pause();
-  } else {
-    void playBackgroundAudio();
-  }
-});
-
-backgroundAudio.addEventListener("playing", () => updateMusicToggle(true));
-backgroundAudio.addEventListener("pause", () => updateMusicToggle(false));
 
 function showToast(message) {
   toast.textContent = message;
@@ -158,6 +138,83 @@ function stopSongPreview() {
   updatePreviewButtons();
 }
 
+function reportBackgroundSpotifyError(error) {
+  console.error("No se pudo iniciar el reproductor de Spotify:", error);
+  updateMusicToggle(false);
+  musicPlayerStatus.textContent = "No se ha podido iniciar Spotify. Prueba desde el reproductor o inicia sesión.";
+  musicPlayerStatus.hidden = false;
+  showToast("No se ha podido iniciar la reproducción en Spotify.");
+}
+
+function createBackgroundSpotifyEmbed() {
+  musicPlayerStatus.textContent = "Cargando canción de Spotify…";
+  musicPlayerStatus.hidden = false;
+
+  try {
+    spotifyIframeApi.createController(
+      musicPlayerMount,
+      { uri: `spotify:track:${backgroundSpotifyTrackId}`, width: "100%", height: "80" },
+      (controller) => {
+        backgroundSpotifyController = controller;
+        controller.addListener("playback_started", () => {
+          musicPlayerStatus.hidden = true;
+          updateMusicToggle(true);
+        });
+        controller.addListener("playback_update", (event) => {
+          const trackId = event.data.playingURI?.split(":").pop();
+          if (trackId && trackId !== backgroundSpotifyTrackId) return;
+          if (!event.data.isPaused) musicPlayerStatus.hidden = true;
+          updateMusicToggle(!event.data.isPaused);
+        });
+        controller.addListener("ready", () => {
+          musicPlayerStatus.hidden = true;
+          try {
+            controller.play();
+          } catch (error) {
+            reportBackgroundSpotifyError(error);
+          }
+        });
+      }
+    );
+  } catch (error) {
+    reportBackgroundSpotifyError(error);
+  }
+}
+
+musicToggle.addEventListener("click", () => {
+  stopSongPreview();
+  musicPlayer.hidden = false;
+
+  if (spotifyIframeApiFailed) {
+    reportBackgroundSpotifyError(new Error("No se pudo cargar la API de Spotify."));
+    return;
+  }
+
+  try {
+    if (backgroundSpotifyPlaying && backgroundSpotifyController) {
+      backgroundSpotifyController.pause();
+      updateMusicToggle(false);
+      return;
+    }
+
+    if (backgroundSpotifyController) {
+      backgroundSpotifyController.play();
+      return;
+    }
+
+    pendingBackgroundSpotifyPlay = true;
+    musicPlayerStatus.textContent = "Cargando canción de Spotify…";
+    musicPlayerStatus.hidden = false;
+
+    if (spotifyIframeApi) {
+      pendingBackgroundSpotifyPlay = false;
+      createBackgroundSpotifyEmbed();
+    }
+  } catch (error) {
+    reportBackgroundSpotifyError(error);
+  }
+});
+
 function createSpotifyEmbed(song) {
   spotifyPreviewStatus.hidden = true;
   spotifyIframeApi.createController(
@@ -186,7 +243,12 @@ function createSpotifyEmbed(song) {
 
 function toggleSongPreview(song) {
   spotifyPreview.hidden = false;
-  if (!backgroundAudio.paused) backgroundAudio.pause();
+  pendingBackgroundSpotifyPlay = false;
+
+  if (backgroundSpotifyController && backgroundSpotifyPlaying) {
+    backgroundSpotifyController.pause();
+    updateMusicToggle(false);
+  }
 
   if (spotifyIframeApiFailed) {
     spotifyPreviewStatus.textContent = "No se ha podido cargar el reproductor integrado de Spotify.";
@@ -228,6 +290,10 @@ function toggleSongPreview(song) {
 
 window.onSpotifyIframeApiReady = (api) => {
   spotifyIframeApi = api;
+  if (pendingBackgroundSpotifyPlay) {
+    pendingBackgroundSpotifyPlay = false;
+    createBackgroundSpotifyEmbed();
+  }
   if (pendingSpotifySong) {
     const song = pendingSpotifySong;
     pendingSpotifySong = null;
@@ -241,6 +307,12 @@ spotifyIframeApiScript.async = true;
 spotifyIframeApiScript.onerror = () => {
   spotifyIframeApiFailed = true;
   console.error("No se pudo cargar la API del reproductor integrado de Spotify.");
+  if (pendingBackgroundSpotifyPlay) {
+    pendingBackgroundSpotifyPlay = false;
+    musicPlayer.hidden = false;
+    musicPlayerStatus.textContent = "No se pudo conectar con Spotify. Comprueba tu conexión e inténtalo de nuevo.";
+    musicPlayerStatus.hidden = false;
+  }
   if (pendingSpotifySong) {
     pendingSpotifySong = null;
     spotifyPreviewStatus.textContent = "No se ha podido cargar el reproductor integrado de Spotify.";
@@ -290,7 +362,6 @@ function addSong(song) {
 
   state.selectedSongs.push(song);
   renderSelectedSongs();
-  void playBackgroundAudio();
   // Actualiza los resultados visibles para marcar la canción como seleccionada.
   const term = songSearch.value.trim();
   if (term.length >= 2) searchSongs(term);
@@ -572,6 +643,46 @@ form.addEventListener("submit", async (event) => {
 
 closeDialog.addEventListener("click", () => successDialog.close());
 
+giftAccount.addEventListener("click", () => {
+  const isFlipped = giftAccount.classList.toggle("is-flipped");
+  giftAccount.setAttribute("aria-pressed", String(isFlipped));
+  giftAccount.setAttribute(
+    "aria-label",
+    isFlipped ? "Número de cuenta: ESXX 1234 5678 90" : "Mostrar número de cuenta"
+  );
+});
+
+document.querySelectorAll(".schedule-venue").forEach((card) => {
+  const front = card.querySelector(".venue-front");
+  const back = card.querySelector(".venue-back");
+  const backButton = back.querySelector(".venue-back-button");
+
+  card.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-venue-toggle]");
+    if (!toggle) return;
+
+    const isFlipped = !card.classList.contains("is-flipped");
+    card.classList.toggle("is-flipped", isFlipped);
+    front.setAttribute("aria-expanded", String(isFlipped));
+    front.setAttribute("aria-hidden", String(isFlipped));
+    back.setAttribute("aria-hidden", String(!isFlipped));
+
+    if (isFlipped) {
+      front.setAttribute("inert", "");
+      back.removeAttribute("inert");
+      const map = back.querySelector("iframe");
+      if (!map.hasAttribute("src")) map.src = map.dataset.mapSrc;
+      window.setTimeout(() => {
+        if (card.classList.contains("is-flipped")) backButton.focus();
+      }, 400);
+    } else {
+      front.removeAttribute("inert");
+      back.setAttribute("inert", "");
+      front.focus();
+    }
+  });
+});
+
 menuButton.addEventListener("click", () => {
   const open = mobileNav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
@@ -655,4 +766,3 @@ updateAttendanceDetails();
 updatePreweddingDetails();
 updateBusDetails();
 renderSelectedSongs();
-void playBackgroundAudio();
