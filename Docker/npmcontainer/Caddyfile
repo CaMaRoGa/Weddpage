@@ -1,0 +1,3 @@
+boda-myc.duckdns.org {
+	reverse_proxy weddpage:3000
+}

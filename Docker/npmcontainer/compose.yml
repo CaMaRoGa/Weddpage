@@ -5,9 +5,38 @@ services:
       context: ../..
       dockerfile: Docker/npmcontainer/Dockerfile
     container_name: server_container
+    restart: unless-stopped
     env_file:
       - ../../.env
     volumes:
       - ../../data/rsvps.json:/app/data/rsvps.json
+    expose:
+      - "3000"
+
+  duckdns:
+    image: lscr.io/linuxserver/duckdns:latest
+    container_name: duckdns
+    restart: unless-stopped
+    environment:
+      - SUBDOMAINS=${DUCKDNS_SUBDOMAIN}
+      - TOKEN=${DUCKDNS_TOKEN}
+      - TZ=Europe/Madrid
+      - LOG_FILE=false
+
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - weddpage
+
+volumes:
+  caddy_data:
+  caddy_config:
