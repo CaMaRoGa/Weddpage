@@ -19,10 +19,13 @@ const guests = document.getElementById("guests");
 const companionFields = document.getElementById("companionFields");
 const attendeeFieldsLeft = document.getElementById("attendeeFieldsLeft");
 const attendeeFieldsRight = document.getElementById("attendeeFieldsRight");
+const attendeeSongs = document.getElementById("attendeeSongs");
 const preweddingDetails = document.getElementById("preweddingDetails");
 const preweddingNameField = document.getElementById("preweddingNameField");
 const preweddingName = document.getElementById("preweddingName");
 const preweddingCount = document.getElementById("preweddingCount");
+const preweddingRestrictionsField = document.getElementById("preweddingRestrictionsField");
+const preweddingRestrictions = document.getElementById("preweddingRestrictions");
 const busDetails = document.getElementById("busDetails");
 const busPickup = document.getElementById("busPickup");
 const busDropoff = document.getElementById("busDropoff");
@@ -438,6 +441,7 @@ function updateAttendanceDetails() {
   const isAttending = document.querySelector('input[name="attending"]:checked')?.value === "yes";
   attendeeFieldsLeft.hidden = !isAttending;
   attendeeFieldsRight.hidden = !isAttending;
+  attendeeSongs.hidden = !isAttending;
 
   form.querySelectorAll("#name, #guests, #allergies, #noneAllergies, input[name='bus'], #busPickup, #busDropoff, #songSearch, #clearSearch, #clearSongs, [data-companion-name], [data-companion-allergies], [data-companion-none]")
     .forEach((element) => { element.disabled = !isAttending; });
@@ -452,14 +456,18 @@ function updatePreweddingDetails() {
   const isAttending = document.querySelector('input[name="attending"]:checked')?.value === "yes";
   const wantsPrewedding = document.querySelector('input[name="prewedding"]:checked')?.value === "yes";
   const needsPreweddingName = !isAttending;
+  const needsPreweddingRestrictions = !isAttending && wantsPrewedding;
 
   preweddingDetails.hidden = !wantsPrewedding;
   preweddingCount.disabled = !wantsPrewedding;
   preweddingCount.required = wantsPrewedding;
+  preweddingRestrictionsField.hidden = !needsPreweddingRestrictions;
+  preweddingRestrictions.disabled = !needsPreweddingRestrictions;
   preweddingNameField.hidden = !needsPreweddingName;
   preweddingName.disabled = !needsPreweddingName;
   preweddingName.required = needsPreweddingName;
   if (!wantsPrewedding) preweddingCount.value = "";
+  if (!needsPreweddingRestrictions) preweddingRestrictions.value = "";
   if (!needsPreweddingName) preweddingName.value = "";
 }
 
@@ -603,6 +611,7 @@ form.addEventListener("submit", async (event) => {
     companions: attending ? companions : [],
     prewedding: wantsPrewedding,
     preweddingGuests: wantsPrewedding ? Number(preweddingCount.value) : 0,
+    preweddingRestrictions: !attending && wantsPrewedding ? preweddingRestrictions.value.trim() : "",
     bus,
     busPickup: bus ? busPickup.value : "",
     busDropoff: bus ? busDropoff.value : "",
