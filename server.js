@@ -144,6 +144,7 @@ app.post("/api/rsvp", async (req, res) => {
   const busDropoff = String(body.busDropoff || "").trim();
   const prewedding = body.prewedding === true;
   const preweddingGuests = Number(body.preweddingGuests || 0);
+  const preweddingRestrictions = String(body.preweddingRestrictions || "").trim();
   const companions = Array.isArray(body.companions) ? body.companions : [];
   const songs = Array.isArray(body.songs) ? body.songs.slice(0, 10) : [];
 
@@ -188,6 +189,7 @@ app.post("/api/rsvp", async (req, res) => {
     busDropoff: attending && bus ? busDropoff : "",
     prewedding,
     preweddingGuests: prewedding ? preweddingGuests : 0,
+    preweddingRestrictions: prewedding && !attending ? preweddingRestrictions : "",
     companions: attending ? companions.map((companion) => ({
       name: String(companion.name).trim(),
       allergies: String(companion.allergies || "").trim()

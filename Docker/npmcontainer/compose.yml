@@ -9,7 +9,7 @@ services:
     env_file:
       - ../../.env
     volumes:
-      - ../../data/rsvps.json:/app/data/rsvps.json
+      - ../../data:/app/data:rw
     ports:
       - "3000:3000"
   ngrok:
