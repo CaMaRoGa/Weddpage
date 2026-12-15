@@ -5,9 +5,22 @@ services:
       context: ../..
       dockerfile: Docker/npmcontainer/Dockerfile
     container_name: server_container
+    restart: unless-stopped
     env_file:
       - ../../.env
     volumes:
       - ../../data:/app/data
     ports:
       - "3000:3000"
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    restart: unless-stopped
+    env_file:
+      - .env
+    command:
+      - http
+      - --url=https://${NGROK_DOMAIN}
+      - http://host.docker.internal:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
