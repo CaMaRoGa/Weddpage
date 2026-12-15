@@ -1108,6 +1108,59 @@ textarea:focus,
   font-size: calc(36px + var(--desktop-font-increase, 0px));
 }
 
+.accommodation-list-intro {
+  margin: 0 auto 20px;
+  color: #f2eadc;
+  font-size: calc(17px + var(--desktop-font-increase, 0px));
+}
+
+.accommodation-recommendations {
+  max-width: 1500px;
+  margin: 0 auto 8px;
+}
+
+.accommodation-recommendations > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border: 1px solid rgba(242,213,165,.75);
+  border-radius: 999px;
+  background: #f2d5a5;
+  color: #526247;
+  cursor: pointer;
+  font: 600 12px var(--sans);
+  font-size: calc(12px + var(--desktop-font-increase, 0px));
+  list-style: none;
+  transition: background-color .2s ease;
+}
+
+.accommodation-recommendations > summary::-webkit-details-marker { display: none; }
+
+.accommodation-recommendations > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(135deg);
+  transition: transform .2s ease;
+}
+
+.accommodation-recommendations > summary:hover { background: #fff0d4; }
+
+.accommodation-recommendations > summary:focus-visible {
+  outline: 2px solid #fff0d4;
+  outline-offset: 3px;
+}
+
+.accommodation-recommendations[open] > summary::after { transform: rotate(-45deg); }
+.recommendations-close-label { display: none; }
+.accommodation-recommendations[open] .recommendations-open-label { display: none; }
+.accommodation-recommendations[open] .recommendations-close-label { display: inline; }
+.accommodation-recommendations[open] .accommodation-list { margin-top: 22px; }
+
 .accommodation-card {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 10px;
@@ -1236,13 +1289,6 @@ textarea:focus,
   width: 100%;
   max-width: 1100px;
   margin: 42px auto 0;
-}
-
-.accommodation-map h3 {
-  margin: 0 0 12px;
-  color: #f2d5a5;
-  font: 400 38px/1.15 var(--script);
-  font-size: calc(38px + var(--desktop-font-increase, 0px));
 }
 
 .accommodation-map p {
@@ -2046,11 +2092,6 @@ textarea:focus,
   width: 100%;
   margin: 30px auto;
   text-align: center;
-}
-
-.accommodation-map h3 {
-  color: #f2d5a5;
-  margin-bottom: 12px;
 }
 
 .accommodation-map p {
