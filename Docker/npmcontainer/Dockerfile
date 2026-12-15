@@ -6,7 +6,7 @@ COPY --chown=node:node ./package.json ./
 COPY --chown=node:node ./server.js ./
 COPY --chown=node:node ./public ./public
 
-RUN chown node:node /app
+RUN chown -R node:node /app
 
 USER node
 
