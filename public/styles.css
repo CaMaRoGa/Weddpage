@@ -446,6 +446,20 @@ body::before {
   font-size: calc(16px + var(--desktop-font-increase, 0px));
 }
 
+.prewedding-restrictions {
+  margin-top: 16px;
+}
+
+.prewedding-restrictions[hidden] {
+  display: none;
+}
+
+.prewedding-restrictions > label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: calc(16px + var(--desktop-font-increase, 0px));
+}
+
 .bus-trip {
   margin: 0 0 10px;
   font-size: calc(16px + var(--desktop-font-increase, 0px));

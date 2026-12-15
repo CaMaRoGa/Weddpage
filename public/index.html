@@ -393,7 +393,7 @@
       </div>
       <form id="rsvpForm" class="rsvp-card" novalidate>
         <div class="question attending-question">
-          <label>1. ¿Nos acompañas?</label>
+          <label>1. ¿Nos acompañas a la boda?</label>
           <div class="choice-row">
             <label class="choice active">
               <input type="radio" name="attending" value="yes" checked>
@@ -406,45 +406,14 @@
           </div>
         </div>
 
-        <div class="question prewedding-question">
-          <label>2. ¿Te gustaría venir a nuestra preboda en Madrid?</label>
-          <div class="choice-row">
-            <label class="choice active">
-              <input type="radio" name="prewedding" value="yes" checked>
-              <span class="radio"></span> Sí
-            </label>
-            <label class="choice">
-              <input type="radio" name="prewedding" value="no">
-              <span class="radio"></span> No
-            </label>
-          </div>
-          <div class="prewedding-details" id="preweddingDetails" hidden>
-            <label for="preweddingCount">¿Cuántas personas vendríais en total a la preboda, incluyéndote?</label>
-            <select id="preweddingCount" name="preweddingCount" disabled>
-              <option value="">Selecciona el número de personas</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-              <option value="6">6</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="question decline-name" id="preweddingNameField" hidden>
-          <label for="preweddingName">3. Nombre y apellidos</label>
-          <input id="preweddingName" type="text" autocomplete="name" placeholder="Escribe tu nombre completo" disabled>
-        </div>
-
         <div class="form-column attendee-fields" id="attendeeFieldsLeft">
           <div class="question">
-            <label for="name">3. Nombre y apellidos</label>
+            <label for="name">2. Nombre y apellidos</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Escribe tu nombre completo" required>
           </div>
 
           <div class="question">
-            <label for="allergies">4. Alergias o intolerancias</label>
+            <label for="allergies">3. Alergias o intolerancias</label>
             <textarea id="allergies" name="allergies" rows="3" placeholder="Indica cualquier alergia o intolerancia alimentaria..."></textarea>
             <label class="checkline">
               <input id="noneAllergies" type="checkbox">
@@ -453,7 +422,7 @@
           </div>
 
           <div class="question">
-            <label for="guests">5. Número de acompañantes</label>
+            <label for="guests">4. Número de acompañantes</label>
             <select id="guests" name="guests">
               <option value="0" selected>0</option>
               <option value="1">1</option>
@@ -467,42 +436,79 @@
 
         </div>
 
-        <div class="form-column form-column-right attendee-fields" id="attendeeFieldsRight">
-          <div class="question">
-            <label>6. ¿Usarás el autocar?</label>
-            <div class="choice-row">
-              <label class="choice">
-                <input type="radio" name="bus" value="yes">
-                <span class="radio"></span> Sí
-              </label>
-              <label class="choice active">
-                <input type="radio" name="bus" value="no" checked>
-                <span class="radio"></span> No
-              </label>
-            </div>
-            <div class="bus-details" id="busDetails">
-              <p class="bus-trip">Ida</p>
-              <label for="busPickup">¿Dónde subirás?</label>
-              <select id="busPickup" name="busPickup" required>
-                <option value="">Selecciona una parada</option>
-                <option value="Madrid">Madrid</option>
-                <option value="Alcalá de Henares">Alcalá de Henares</option>
-                <option value="Meco">Meco</option>
-                <option value="No usaré esta opción">No usaré esta opción</option>
-              </select>
-
-              <p class="bus-trip">Vuelta</p>
-              <label for="busDropoff">¿Dónde bajarás?</label>
-              <select id="busDropoff" name="busDropoff" required>
-                <option value="">Selecciona una parada</option>
-                <option value="Alcalá de Henares">Alcalá de Henares</option>
-                <option value="Madrid">Madrid</option>
-                <option value="No usaré esta opción">No usaré esta opción</option>
-              </select>
+        <div class="form-column form-column-right">
+          <div class="attendee-fields" id="attendeeFieldsRight">
+            <div class="question">
+              <label>5. ¿Usarás el autocar?</label>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="bus" value="yes">
+                  <span class="radio"></span> Sí
+                </label>
+                <label class="choice active">
+                  <input type="radio" name="bus" value="no" checked>
+                  <span class="radio"></span> No
+                </label>
+              </div>
+              <div class="bus-details" id="busDetails">
+                <p class="bus-trip">Ida</p>
+                <label for="busPickup">¿Dónde subirás?</label>
+                <select id="busPickup" name="busPickup" required>
+                  <option value="">Selecciona una parada</option>
+                  <option value="Madrid">Madrid</option>
+                  <option value="Alcalá de Henares">Alcalá de Henares</option>
+                  <option value="Meco">Meco</option>
+                  <option value="No usaré esta opción">No usaré esta opción</option>
+                </select>
+  
+                <p class="bus-trip">Vuelta</p>
+                <label for="busDropoff">¿Dónde bajarás?</label>
+                <select id="busDropoff" name="busDropoff" required>
+                  <option value="">Selecciona una parada</option>
+                  <option value="Alcalá de Henares">Alcalá de Henares</option>
+                  <option value="Madrid">Madrid</option>
+                  <option value="No usaré esta opción">No usaré esta opción</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <div class="question songs-question">
+          <div class="question prewedding-question">
+            <label>6. ¿Te gustaría venir a nuestra preboda en Madrid?</label>
+            <div class="choice-row">
+              <label class="choice active">
+                <input type="radio" name="prewedding" value="yes" checked>
+                <span class="radio"></span> Sí
+              </label>
+              <label class="choice">
+                <input type="radio" name="prewedding" value="no">
+                <span class="radio"></span> No
+              </label>
+            </div>
+            <div class="prewedding-details" id="preweddingDetails" hidden>
+              <label for="preweddingCount">¿Cuántas personas vendríais en total a la preboda, incluyéndote?</label>
+              <select id="preweddingCount" name="preweddingCount" disabled>
+                <option value="">Selecciona el número de personas</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+              <div class="prewedding-restrictions" id="preweddingRestrictionsField" hidden>
+                <label for="preweddingRestrictions">¿Tienes alguna alergia, intolerancia o restricción alimentaria para la preboda?</label>
+                <textarea id="preweddingRestrictions" rows="3" placeholder="Cuéntanos qué debemos tener en cuenta..." disabled></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="question decline-name" id="preweddingNameField" hidden>
+            <label for="preweddingName">Nombre y apellidos</label>
+            <input id="preweddingName" type="text" autocomplete="name" placeholder="Escribe tu nombre completo" disabled>
+          </div>
+
+          <div class="question songs-question attendee-fields" id="attendeeSongs">
             <label for="songSearch">7. ¿Qué canciones te gustaría escuchar?</label>
 
             <div class="song-search">
