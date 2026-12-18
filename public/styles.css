@@ -1088,9 +1088,10 @@ textarea:focus,
 
 .gift-account-back {
   color: var(--vine-deep);
-  font: 600 clamp(13px, 4vw, 22px) var(--sans);
-  font-size: calc(clamp(13px, 4vw, 22px) + var(--desktop-font-increase, 0px));
-  letter-spacing: .03em;
+  font: 600 clamp(12px, 3.8vw, 22px) var(--sans);
+  font-size: calc(clamp(12px, 3.8vw, 22px) + var(--desktop-font-increase, 0px));
+  letter-spacing: 0;
+  padding: 14px 12px;
   white-space: nowrap;
   transform: rotateY(180deg);
 }
