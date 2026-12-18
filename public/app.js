@@ -657,7 +657,7 @@ giftAccount.addEventListener("click", () => {
   giftAccount.setAttribute("aria-pressed", String(isFlipped));
   giftAccount.setAttribute(
     "aria-label",
-    isFlipped ? "Número de cuenta: ESXX 1234 5678 90" : "Mostrar número de cuenta"
+    isFlipped ? "Número de cuenta: ES21 0073 0100 5307 8309 3837" : "Mostrar número de cuenta"
   );
 });
 
